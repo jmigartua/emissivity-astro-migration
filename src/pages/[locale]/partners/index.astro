@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Nav from "../../../components/Nav.astro";
+import Footer from "../../../components/Footer.astro";
+import { getCollection } from "astro:content";
+const { locale = 'en' } = Astro.params;
+const partners = await getCollection("partners");
+---
+<BaseLayout title="Partners — emissivity.org">
+  <Nav {locale} />
+  <main class="mx-auto max-w-6xl px-4 py-10 grid md:grid-cols-2 gap-6">
+    {partners.map(({ id, data }) => (
+      <a class="block p-4 border rounded-lg hover:shadow" href={`/${locale}/partners/${id.replace('partners/','')}`}>
+        <div class="text-lg font-medium">{data.name}</div>
+        <div class="text-sm text-slate-500">{data.country}</div>
+        <p class="mt-2 text-slate-700">{data.description}</p>
+      </a>
+    ))}
+  </main>
+  <Footer />
+</BaseLayout>

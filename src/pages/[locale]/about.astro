@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+const { locale = 'en' } = Astro.params;
+---
+<BaseLayout title="About — emissivity.org">
+  <Nav {locale} />
+  <main class="mx-auto max-w-6xl px-4 py-10 prose">
+    <h1>About</h1>
+    <p>emissivity.org connects labs, researchers, and industry partners working on thermal radiation.</p>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Nav from "../../../components/Nav.astro";
+import Footer from "../../../components/Footer.astro";
+import { getCollection } from "astro:content";
+const { locale = 'en' } = Astro.params;
+const posts = (await getCollection("blog")).filter(p => !p.data.draft).sort((a,b)=> +b.data.date - +a.data.date);
+---
+<BaseLayout title="Blog — emissivity.org">
+  <Nav {locale} />
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="text-2xl font-semibold mb-6">Blog</h1>
+    <ul class="space-y-4">
+      {posts.map(({ id, data }) => (
+        <li>
+          <a class="text-lg font-medium hover:underline" href={`/${locale}/blog/${id.replace('blog/','')}`}>{data.title}</a>
+          <div class="text-sm text-slate-500">{new Date(data.date).toLocaleDateString()} — {data.authors.join(", ")}</div>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <Footer />
+</BaseLayout>

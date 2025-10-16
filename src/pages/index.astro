@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { STRINGS } from "../i18n/strings";
+const { locale = 'en' } = Astro.params;
+const t = STRINGS[locale] ?? STRINGS.en;
+const title = t.siteName + " — " + t.tagline;
+---
+<BaseLayout {title}>
+  <Nav {locale} />
+  <header class="mx-auto max-w-6xl px-4 pt-10 pb-12">
+    <h1 class="text-3xl md:text-5xl font-semibold">{t.siteName}</h1>
+    <p class="mt-3 text-lg text-slate-600">{t.tagline}</p>
+    <div class="mt-6 flex gap-4">
+      <a class="px-4 py-2 rounded-lg bg-brand text-white" href={`/${locale}/labs`}>{t.nav.labs}</a>
+      <a class="px-4 py-2 rounded-lg border border-brand text-brand" href={`/${locale}/news`}>{t.nav.news}</a>
+    </div>
+  </header>
+  <Footer />
+</BaseLayout>

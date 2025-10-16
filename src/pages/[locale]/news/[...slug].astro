@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Nav from "../../../components/Nav.astro";
+import Footer from "../../../components/Footer.astro";
+import { getCollection, getEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const all = await getCollection("news");
+  return all.map((entry) => ({
+    params: { locale: "en", slug: entry.id.replace("news/","") },
+    props: { id: entry.id }
+  }));
+}
+
+const { locale = 'en', slug } = Astro.params;
+const { id } = Astro.props;
+const entry = await getEntry(id);
+---
+<BaseLayout title={`${entry.data.title} — emissivity.org`}>
+  <Nav {locale} />
+  <main class="mx-auto max-w-3xl px-4 py-10 prose">
+    <h1>{entry.data.title}</h1>
+    <p class="text-sm text-slate-500">{new Date(entry.data.date).toLocaleDateString()}</p>
+    <Fragment set:html={entry.body} />
+  </main>
+  <Footer />
+</BaseLayout>

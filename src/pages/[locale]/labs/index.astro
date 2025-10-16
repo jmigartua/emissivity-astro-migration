@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Nav from "../../../components/Nav.astro";
+import Footer from "../../../components/Footer.astro";
+import { getCollection } from "astro:content";
+const { locale = 'en' } = Astro.params;
+const labs = await getCollection("labs");
+---
+<BaseLayout title="Labs — emissivity.org">
+  <Nav {locale} />
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="text-2xl font-semibold mb-6">Labs</h1>
+    <div class="grid md:grid-cols-2 gap-6">
+      {labs.map(({ id, data }) => (
+        <a class="block p-4 border rounded-lg hover:shadow" href={`/${locale}/labs/${id.replace('labs/','')}`}>
+          <div class="text-lg font-medium">{data.title}</div>
+          <div class="text-sm text-slate-500">{data.institution} — {data.country}</div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-10 h-[400px] border rounded-lg overflow-hidden">
+      <!-- Leaflet map island; hydrated only when visible -->
+      <MapIsland client:visible />
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+---
+import MapIsland from "../../components/MapIsland.tsx";
